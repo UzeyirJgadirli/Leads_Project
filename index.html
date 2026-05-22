@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lead Forge AI CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">LG</div>
+          <div class="brand-copy">
+            <h1>Lead Generation</h1>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-view="filters">
+            <span>⚙️</span>
+            <span>Filters</span>
+          </button>
+          <button class="nav-item" data-view="leads">
+            <span>📁</span>
+            <span>Leads</span>
+          </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <button id="connect-button" class="connect-button">Connect</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="view" id="leads-view" aria-labelledby="leads-title">
+          <div class="view-header">
+            <div>
+              <h3 id="leads-title">Leads Dashboard</h3>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <article class="stat-card">
+              <span>Total leads</span>
+              <strong id="stat-total">12</strong>
+            </article>
+            <article class="stat-card">
+              <span>Approved</span>
+              <strong id="stat-approved">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Pending edits</span>
+              <strong id="stat-pending">12</strong>
+            </article>
+          </div>
+
+          <div class="lead-list" id="lead-list" aria-live="polite"></div>
+        </section>
+
+        <section class="view active" id="filters-view" aria-labelledby="filters-title">
+          <div class="view-header">
+            <div>
+              <h3 id="filters-title">Lead Filters</h3>
+            </div>
+          </div>
+
+          <form class="filters-panel" id="filters-form">
+            <div class="form-grid">
+              <label class="field">
+                <span>Niche</span>
+                <input type="text" name="niche" placeholder="Health" />
+              </label>
+              <label class="field">
+                <span>Recent Activity</span>
+                <input type="text" name="recentActivity" placeholder="7 days" />
+              </label>
+              <label class="field field-span-2">
+                <span>Countries</span>
+                <div class="country-dropdown" id="country-dropdown">
+                  <button type="button" class="country-trigger" id="country-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="country-trigger-label"></span>
+                    <span class="country-trigger-caret">▾</span>
+                  </button>
+                  <div class="country-menu" id="country-menu" role="listbox" aria-label="Countries"></div>
+                </div>
+                <input type="hidden" name="countries" id="countries-input" value="" />
+              </label>
+              <label class="field">
+                <span>Min followers</span>
+                <input type="number" name="minFollowers" placeholder="1000" min="0" />
+              </label>
+              <label class="field">
+                <span>Max followers</span>
+                <input type="number" name="maxFollowers" placeholder="50000" min="0" />
+              </label>
+              <label class="field">
+                <span>Lead Limit</span>
+                <input type="number" name="leadLimit" placeholder="25" min="1" step="1" />
+              </label>
+            </div>
+
+            <div class="scrape-card">
+              <div>
+                <h4>Scraping session</h4>
+                <p id="session-summary">Choose filters and launch a new import. Backend results will append into Leads.</p>
+                <div class="fixed-rules">
+                  <span class="fixed-rules-label">Always applied</span>
+                  <ul>
+                    <li>Business accounts only</li>
+                    <li>Public accounts only, not private</li>
+                    <li>Must have DM or contact messaging enabled</li>
+                  </ul>
+                </div>
+              </div>
+              <button type="submit" class="primary-button" id="scrape-button">Start Scraping</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

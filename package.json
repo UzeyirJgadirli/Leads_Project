@@ -1,0 +1,10 @@
+{
+  "name": "lead-finder-backend",
+  "version": "0.1.0",
+  "description": "Simple built-in Node server for Lead Finder frontend (demo only)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
